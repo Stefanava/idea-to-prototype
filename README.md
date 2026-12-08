@@ -13,10 +13,11 @@ A personal project template for building with AI. Give it a short goal and it ge
 
 ## Use it
 
-Needs Python 3 (for Copier) and Node.js 22.
+Needs [uv](https://docs.astral.sh/uv/) (to run Copier) and Node.js 22.
 
 ```bash
-pipx install copier
+curl -LsSf https://astral.sh/uv/install.sh | sh   # once, then open a new terminal
+uv tool install copier
 copier copy --trust gh:Stefanava/idea-to-prototype ~/Sites/my-new-project
 cd ~/Sites/my-new-project && git init && npm install
 claude   # then run /new-project
