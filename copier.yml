@@ -1,0 +1,45 @@
+# idea-to-prototype: Copier template config
+# Docs: https://copier.readthedocs.io/en/stable/configuring/
+
+_subdirectory: template
+_min_copier_version: "9.0"
+
+# Files a project owns after it's created. `copier update` never touches them.
+# Everything else is shared and picks up template changes.
+_skip_if_exists:
+  - README.md
+  - docs/architecture.md
+  - docs/deploy-and-cost.md
+  - docs/next-steps.md
+  - docs/decisions/*.md
+  - tests/unit/*.test.js
+  - evals/cases.json
+  - src/**
+
+_message_after_copy: |
+  Created {{ project_name }}.
+  Next: cd into it, run `npm install`, open Claude Code and run /new-project with your goal.
+
+project_name:
+  type: str
+  help: Project folder and repo name (kebab-case)
+  validator: "{% if not (project_name | regex_search('^[a-z0-9][a-z0-9-]*$')) %}Use lowercase letters, numbers and hyphens{% endif %}"
+
+goal:
+  type: str
+  help: One or two sentences on what this project is for
+
+has_frontend:
+  type: bool
+  help: Will it have a web front end?
+  default: true
+
+calls_ai_model:
+  type: bool
+  help: Will it call an AI model (and so need evals)?
+  default: true
+
+monthly_budget_gbp:
+  type: int
+  help: Most it may cost to run per month, in GBP (0 = free tier only)
+  default: 0

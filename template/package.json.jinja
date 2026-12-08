@@ -1,0 +1,14 @@
+{
+  "name": "{{ project_name }}",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'tests/unit/**/*.test.js'"{% if has_frontend %},
+    "test:e2e": "playwright test"{% endif %}{% if calls_ai_model %},
+    "evals": "node evals/run.js"{% endif %}
+  }{% if has_frontend %},
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }{% endif %}
+}

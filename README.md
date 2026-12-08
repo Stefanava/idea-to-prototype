@@ -1,0 +1,55 @@
+# idea-to-prototype
+
+A personal project template for building with AI. Give it a short goal and it gets to a prototype you can review quickly, with decisions logged and cheap deployment by default.
+
+## Summary
+
+- **What it is:** a [Copier](https://copier.readthedocs.io/) template plus Claude Code skills and a hook. Not a framework, and no runtime code.
+- **The workflow:** goal, then only the questions that can't be assumed, then a short plan with its assumptions listed, then a simple prototype. It stops for approval only on risky or costly steps.
+- **Every project gets:** a decision log, a one-page README, an architecture page with a Mermaid diagram, a deploy and cost note, next steps, unit tests, an end-to-end check, evals where a model is called, and CI.
+- **Hosting default:** Fly, scaled to zero, free tier unless a budget is set.
+- **Updates:** improvements to the template can be pulled into existing projects with `copier update`. Shared files update; project-owned files (README, docs, decisions, tests, `src/`) are never overwritten.
+- **Why:** see [PLAN.md](PLAN.md) and [docs/decisions/](docs/decisions/).
+
+## Use it
+
+Needs Python 3 (for Copier) and Node.js 22.
+
+```bash
+pipx install copier
+copier copy --trust gh:Stefanava/idea-to-prototype ~/Sites/my-new-project
+cd ~/Sites/my-new-project && git init && npm install
+claude   # then run /new-project
+```
+
+`--trust` is needed because the template sets up a Claude Code hook. Read `template/.claude/` first if you're not me.
+
+Pull in later template changes:
+
+```bash
+copier update --trust
+```
+
+## What's in a new project
+
+| Path | Purpose | On `copier update` |
+| --- | --- | --- |
+| `CLAUDE.md` | Goal, defaults and working style for Claude | Updated |
+| `.claude/skills/` | `/new-project`, `/plan`, `/log-decision`, `/write-docs` | Updated |
+| `.claude/hooks/cost-guard.sh` | Asks before deploys and paid actions | Updated |
+| `.github/workflows/ci.yml` | Unit tests on push; evals manual only | Updated |
+| `fly.toml` | Scale-to-zero Fly config | Updated |
+| `README.md`, `docs/` | Project docs and decision log | Never touched |
+| `tests/unit/`, `evals/cases.json` | The project's own tests and eval cases | Never touched |
+
+## Borrowed from
+
+- [GitHub Spec Kit](https://github.com/github/spec-kit): plan before building.
+- [Claude Code best practices](https://code.claude.com/docs/en/best-practices): rules that must always hold go in hooks and CI, not prompts.
+- [Architecture Decision Records](https://adr.github.io/): the decision log format.
+- [Mermaid](https://mermaid.js.org/) and the [C4 model](https://c4model.com/): short diagrams kept as text.
+
+## Known limitations
+
+- The cost hook only catches commands it knows about (Fly, Supabase, npm publish, Terraform). Add patterns as new services come in.
+- The end-to-end check isn't run in CI yet, because it needs the app running. Each project wires that up once it has a server.
