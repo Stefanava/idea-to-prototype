@@ -55,3 +55,4 @@ copier update --trust
 
 - The cost hook only catches commands it knows about: Fly, Supabase, Vercel, Netlify, Terraform, npm publish and deploy scripts, and GitHub repo creation, visibility changes and releases. `npm test` checks it against examples. It doesn't ask before `git push`, since it can't tell a private remote from a public one.
 - The end-to-end check is commented out in CI until the project has a server: set `webServer` in `playwright.config.js`, then uncomment the job.
+- `copier update` brings back project-owned files a project deleted (such as the example test), and a shared file the project has changed, like `ci.yml`, comes back as a merge conflict to resolve by hand. Both happened on the first update of streaming-switch.
