@@ -37,7 +37,7 @@ copier update --trust
 | --- | --- | --- |
 | `CLAUDE.md` | Goal, defaults and working style for Claude | Updated |
 | `.claude/skills/` | `/new-project`, `/plan`, `/log-decision`, `/write-docs` | Updated |
-| `.claude/hooks/cost-guard.sh` | Asks before deploys and paid actions | Updated |
+| `.claude/hooks/cost-guard.sh` | Asks before deploys, paid actions and making a repo public | Updated |
 | `.github/workflows/ci.yml` | Unit tests on push; evals on push if they call no model, manual if they do | Updated |
 | `fly.toml` | Scale-to-zero Fly config | Updated |
 | `README.md`, `docs/` | Project docs and decision log | Never touched |
@@ -53,5 +53,5 @@ copier update --trust
 
 ## Known limitations
 
-- The cost hook only catches commands it knows about (Fly, Supabase, npm publish, Terraform). Add patterns as new services come in.
+- The cost hook only catches commands it knows about: Fly, Supabase, Vercel, Netlify, Terraform, npm publish and deploy scripts, and GitHub repo creation, visibility changes and releases. `npm test` checks it against examples. It doesn't ask before `git push`, since it can't tell a private remote from a public one.
 - The end-to-end check is commented out in CI until the project has a server: set `webServer` in `playwright.config.js`, then uncomment the job.
