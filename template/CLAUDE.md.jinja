@@ -20,6 +20,16 @@ Built from the idea-to-prototype template. This file holds only what Claude can'
 - Testing: a few unit tests on the riskiest behaviour, one end-to-end check that the prototype works{% if has_evals %}, and a small eval set in `evals/`{% if calls_ai_model %}. Run evals when prompts or model settings change, not on every deploy, because they cost money{% else %}, run on every push because it calls no model{% endif %}{% endif %}.
 - Docs: each opens with a short summary; detail below is fine. The README summarises everything in about a page.
 
+## Calling outside APIs
+
+Learned from the first project built with this template, where a run over 1,400 tracks kept stopping part way.
+
+- Long runs save progress after each item and resume from it, and a second run retries only the items that failed.
+- Every request has a timeout, and rate limits (429) wait for `Retry-After` instead of failing.
+- `DEBUG=1` logs each request and response status, so a failure can be diagnosed without code changes.
+- Save the raw results an API returned, so logic that judges them can be changed and re-run offline (a `regrade` script) without calling the API again.
+- A `--limit N` option for a quick trial run before the full one.
+
 ## Writing style
 
 - UK English, concise, plain. No em dashes. Nothing that sounds like AI wrote it.

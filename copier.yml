@@ -3,6 +3,16 @@
 
 _subdirectory: template
 _min_copier_version: "9.0"
+# Copier's own defaults, plus the evals folder when there are no evals.
+_exclude:
+  - "copier.yml"
+  - "~*"
+  - "*.py[co]"
+  - "__pycache__"
+  - ".git"
+  - ".DS_Store"
+  - ".svn"
+  - "{% if not has_evals %}evals{% endif %}"
 
 # Files a project owns after it's created. `copier update` never touches them.
 # Everything else is shared and picks up template changes.
