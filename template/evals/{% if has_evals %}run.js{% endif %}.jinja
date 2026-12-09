@@ -1,11 +1,21 @@
+{% if calls_ai_model -%}
 // Small eval runner. Fill in runCase() with the real model call, and score() with the check.
 // Run when prompts or model settings change: `npm run evals`. It's manual in CI, because it costs money.
+{%- else -%}
+// Small eval runner. Fill in runCase() with the logic being scored (a matcher, a classifier).
+// It calls no model, so it's free and CI runs it on every push.
+{%- endif %}
 import { readFile } from 'node:fs/promises';
 
 const cases = JSON.parse(await readFile(new URL('./cases.json', import.meta.url)));
 
+if (cases.every((c) => c.id.startsWith('example-'))) {
+  console.log('No eval cases yet: replace the example in evals/cases.json.');
+  process.exit(0);
+}
+
 async function runCase(c) {
-  throw new Error('runCase not implemented: call the model with c.input');
+  throw new Error('runCase not implemented: {% if calls_ai_model %}call the model{% else %}run the logic{% endif %} with c.input');
 }
 
 function score(c, output) {

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test 'tests/unit/**/*.test.js'"{% if has_frontend %},
-    "test:e2e": "playwright test"{% endif %}{% if calls_ai_model %},
+    "test:e2e": "playwright test"{% endif %}{% if has_evals %},
     "evals": "node evals/run.js"{% endif %}
   }{% if has_frontend %},
   "devDependencies": {

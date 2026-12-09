@@ -17,7 +17,7 @@ Built from the idea-to-prototype template. This file holds only what Claude can'
 - Stack: Node.js. Front end in React or plain HTML where needed. Other languages are fine where they clearly fit; log the decision.
 - Hosting: Fly, scale to zero. Supabase for data where needed.
 - Budget: {% if monthly_budget_gbp == 0 %}free tier only. Nothing may incur a charge.{% else %}up to £{{ monthly_budget_gbp }} a month.{% endif %}
-- Testing: a few unit tests on the riskiest behaviour, one end-to-end check that the prototype works{% if calls_ai_model %}, and a small eval set in `evals/`. Run evals when prompts or model settings change, not on every deploy{% endif %}.
+- Testing: a few unit tests on the riskiest behaviour, one end-to-end check that the prototype works{% if has_evals %}, and a small eval set in `evals/`{% if calls_ai_model %}. Run evals when prompts or model settings change, not on every deploy, because they cost money{% else %}, run on every push because it calls no model{% endif %}{% endif %}.
 - Docs: each opens with a short summary; detail below is fine. The README summarises everything in about a page.
 
 ## Writing style

@@ -4,7 +4,7 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-{%- if calls_ai_model %}
+{%- if has_evals and calls_ai_model %}
     inputs:
       run_evals:
         description: Run evals (calls the model, costs money)
@@ -22,7 +22,26 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm test
-{%- if calls_ai_model %}
+{%- if has_evals and not calls_ai_model %}
+      # Evals here call no model, so they're free and run on every push.
+      - run: npm run evals
+{%- endif %}
+{%- if has_frontend %}
+
+  # End-to-end check. Uncomment once `webServer` is set in playwright.config.js,
+  # so Playwright can start the app itself.
+  # e2e:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-node@v4
+  #       with:
+  #         node-version: 22
+  #     - run: npm install
+  #     - run: npx playwright install --with-deps chromium
+  #     - run: npm run test:e2e
+{%- endif %}
+{%- if has_evals and calls_ai_model %}
 
   evals:
     if: {{ "${{ github.event_name == 'workflow_dispatch' && inputs.run_evals }}" }}

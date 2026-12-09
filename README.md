@@ -6,18 +6,18 @@ A personal project template for building with AI. Give it a short goal and it ge
 
 - **What it is:** a [Copier](https://copier.readthedocs.io/) template plus Claude Code skills and a hook. Not a framework, and no runtime code.
 - **The workflow:** goal, then only the questions that can't be assumed, then a short plan with its assumptions listed, then a simple prototype. It stops for approval only on risky or costly steps.
-- **Every project gets:** a decision log, a one-page README, an architecture page with a Mermaid diagram, a deploy and cost note, next steps, unit tests, an end-to-end check, evals where a model is called, and CI.
+- **Every project gets:** a decision log, a one-page README, an architecture page with a Mermaid diagram, a deploy and cost note, next steps, unit tests, an end-to-end check, evals where a model is called or fuzzy logic is worth scoring, and CI.
 - **Hosting default:** Fly, scaled to zero, free tier unless a budget is set.
 - **Updates:** improvements to the template can be pulled into existing projects with `copier update`. Shared files update; project-owned files (README, docs, decisions, tests, `src/`) are never overwritten.
 - **Why:** see [PLAN.md](PLAN.md) and [docs/decisions/](docs/decisions/).
 
 ## Use it
 
-Needs [uv](https://docs.astral.sh/uv/) (to run Copier) and Node.js 22.
+Needs [uv](https://docs.astral.sh/uv/) (to run Copier 9 or later) and Node.js 22.
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh   # once, then open a new terminal
-uv tool install copier
+uv tool install --python 3.12 copier   # Copier 9 needs Python 3.10+
 copier copy --trust gh:Stefanava/idea-to-prototype ~/Sites/my-new-project
 cd ~/Sites/my-new-project && git init && npm install
 claude   # then run /new-project
@@ -38,10 +38,11 @@ copier update --trust
 | `CLAUDE.md` | Goal, defaults and working style for Claude | Updated |
 | `.claude/skills/` | `/new-project`, `/plan`, `/log-decision`, `/write-docs` | Updated |
 | `.claude/hooks/cost-guard.sh` | Asks before deploys and paid actions | Updated |
-| `.github/workflows/ci.yml` | Unit tests on push; evals manual only | Updated |
+| `.github/workflows/ci.yml` | Unit tests on push; evals on push if they call no model, manual if they do | Updated |
 | `fly.toml` | Scale-to-zero Fly config | Updated |
 | `README.md`, `docs/` | Project docs and decision log | Never touched |
-| `tests/unit/`, `evals/cases.json` | The project's own tests and eval cases | Never touched |
+| `.env.example` | The keys the project needs | Never touched |
+| `tests/`, `evals/` | The project's own tests, eval cases and eval runner | Never touched |
 
 ## Borrowed from
 
@@ -53,4 +54,4 @@ copier update --trust
 ## Known limitations
 
 - The cost hook only catches commands it knows about (Fly, Supabase, npm publish, Terraform). Add patterns as new services come in.
-- The end-to-end check isn't run in CI yet, because it needs the app running. Each project wires that up once it has a server.
+- The end-to-end check is commented out in CI until the project has a server: set `webServer` in `playwright.config.js`, then uncomment the job.

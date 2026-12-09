@@ -12,8 +12,11 @@ _skip_if_exists:
   - docs/deploy-and-cost.md
   - docs/next-steps.md
   - docs/decisions/*.md
+  - .env.example
   - tests/unit/*.test.js
+  - tests/e2e/*.spec.js
   - evals/cases.json
+  - evals/run.js
   - src/**
 
 _message_after_copy: |
@@ -36,8 +39,13 @@ has_frontend:
 
 calls_ai_model:
   type: bool
-  help: Will it call an AI model (and so need evals)?
+  help: Will it call an AI model?
   default: true
+
+has_evals:
+  type: bool
+  help: Will it have an eval set? Yes if it calls a model, or has fuzzy logic worth scoring against labelled cases (a matcher, a classifier)
+  default: "{{ calls_ai_model }}"
 
 monthly_budget_gbp:
   type: int

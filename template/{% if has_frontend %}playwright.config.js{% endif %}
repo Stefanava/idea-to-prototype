@@ -3,4 +3,6 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/e2e',
   use: { baseURL: process.env.BASE_URL || 'http://localhost:3000' },
+  // Uncomment once the app has a server, so the check (and CI) starts it:
+  // webServer: { command: 'npm start', url: 'http://localhost:3000', reuseExistingServer: true },
 });
