@@ -31,11 +31,7 @@ Stage 4 is a change, not a description: streaming-switch didn't have evals befor
 ## Improving it
 
 1. While working on a project, Claude adds suggestions to that project's `docs/template-feedback.md`.
-2. Stefan accepts or rejects them, at the latest in stage 7.
-3. Accepted ones are made here, in `stages.md`, the skills or the defaults, with a line in the table below. Tag a new version, then run `copier update --trust` in each project.
+2. The project owner accepts or rejects them, at the latest in stage 7.
+3. Accepted ones are made here, in `stages.md`, the skills or the defaults, with the reason in the commit message. Tag a new version, then run `copier update --trust` in each project.
 
 A question earns its place by changing what gets built. Drop any that two projects in a row didn't need.
-
-| Date | Change | Came from |
-| --- | --- | --- |
-| 16 Dec 2026 | First version of the stages | streaming-switch |

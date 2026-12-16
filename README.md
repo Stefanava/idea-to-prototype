@@ -24,7 +24,7 @@ cd ~/Sites/my-new-project && git init && npm install
 claude   # then run /new-project
 ```
 
-`--trust` is needed because the template sets up a Claude Code hook. Read `template/.claude/` first if you're not me.
+`--trust` is needed because the template sets up a Claude Code hook. Read `template/.claude/` first to see what it runs.
 
 Pull in later template changes:
 

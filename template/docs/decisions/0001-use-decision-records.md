@@ -9,7 +9,7 @@ Decisions get forgotten, and the reasons with them.
 
 ## Decision
 
-Log any decision that would be expensive to reverse (stack, hosting, data model, which model to call) as a numbered file in this folder. Claude writes them; Stefan reviews them.
+Log any decision that would be expensive to reverse (stack, hosting, data model, which model to call) as a numbered file in this folder. Claude writes them; the project owner reviews them.
 
 ## Consequences
 
