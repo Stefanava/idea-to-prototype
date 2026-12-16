@@ -1,7 +1,7 @@
 # 3. Run projects in stages, with the questions in one shared file
 
 - **Date:** 16 Dec 2026
-- **Status:** proposed
+- **Status:** accepted
 
 ## Context
 
