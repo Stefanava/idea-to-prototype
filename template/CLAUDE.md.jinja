@@ -7,10 +7,12 @@ Built from the idea-to-prototype template. This file holds only what Claude can'
 ## How we work
 
 - Start from a short goal. Fill gaps with the defaults below and ask only what can't reasonably be assumed.
+- Work in stages: frame the problem, check the risky parts, build the thinnest slice, measure it, add features one at a time, go public, feed back. `docs/brief.md` says which stage this project is at, and `/next-stage` checks the gate and moves on.
 - Plan before building (`/plan`). The plan lists the small assumptions made, so they're visible.
 - Then carry on and build a simple prototype, not the full thing. Stop for approval only on risky or costly steps: paid services, deploying, deleting data. A hook enforces this for known commands.
 - Log decisions that are expensive to reverse (stack, hosting, data model, which model to call) with `/log-decision`. Stefan reviews them.
 - Keep docs current with `/write-docs`.
+- Suggest improvements to the template as you go with `/template-feedback`: questions that should have been asked earlier, steps to add, and ones to drop.
 - Commit each working step without asking. Ask before anything public: creating or pushing to a public repo, publishing, deploying.
 
 ## Defaults

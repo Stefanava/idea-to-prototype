@@ -6,7 +6,7 @@ Update, in this order:
 
 1. `docs/architecture.md`: summary and one Mermaid diagram that matches the code.
 2. `docs/deploy-and-cost.md`: where it runs and what it costs.
-3. `docs/next-steps.md`: known limitations and next steps.
+3. `docs/next-steps.md`: known limitations and next steps. Remove any that have since been fixed.
 4. `README.md`: the summary section, about a page in all, linking to the docs above and the decision log.
 
 Each doc opens with a short summary; detail below is fine. Describe only what exists and has been tested. Don't overstate.

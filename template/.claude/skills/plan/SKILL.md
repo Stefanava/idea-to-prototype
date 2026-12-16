@@ -4,7 +4,7 @@ description: Write a short plan before building anything non-trivial. Use before
 
 Write `docs/plan.md` (replace the previous plan, git keeps history) with these sections, each kept short:
 
-- **Goal:** one line.
+- **Goal:** one line, and the part of `docs/brief.md` it serves.
 - **Approach:** a few bullets on what will be built and how.
 - **Assumptions:** the small calls you made without asking. Be explicit, so the user can override them.
 - **Needs approval:** anything risky or costly (paid services, deploying, deleting data, large model usage). Stop and ask before doing these.

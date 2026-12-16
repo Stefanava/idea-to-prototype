@@ -19,6 +19,8 @@ _exclude:
 _skip_if_exists:
   - README.md
   - docs/architecture.md
+  - docs/brief.md
+  - docs/template-feedback.md
   - docs/deploy-and-cost.md
   - docs/next-steps.md
   - docs/decisions/*.md

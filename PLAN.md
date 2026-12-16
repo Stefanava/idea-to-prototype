@@ -9,6 +9,8 @@
 
 ## How a new project starts
 
+_Extended on 16 Dec 2026 with stages and gates: see [docs/framework.md](docs/framework.md)._
+
 1. You give a short goal.
 2. The AI fills in defaults from the template and asks only what it can't reasonably assume.
 3. It writes a short plan, with an assumptions section for the small calls it made.
